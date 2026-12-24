@@ -187,6 +187,159 @@
     }
   }
 
+  /* ---------- Apartment photo gallery (detail pages) ---------- */
+  var stayGallery = document.getElementById("stayGallery");
+  if (stayGallery) {
+    var mainImg = document.getElementById("galleryMainImg");
+    var secondImg = document.getElementById("gallerySecondImg");
+    var secondBtn = document.getElementById("gallerySecondBtn");
+    var captionEl = document.getElementById("galleryCaption");
+    var countEl = document.getElementById("galleryCount");
+    var prevBtn = document.getElementById("galleryPrev");
+    var nextBtn = document.getElementById("galleryNext");
+    var expandBtn = document.getElementById("galleryExpand");
+    var openAllBtn = document.getElementById("galleryOpenAll");
+    var thumbBtns = Array.prototype.slice.call(stayGallery.querySelectorAll(".gallery-thumb"));
+
+    var photos = thumbBtns.map(function (btn) {
+      var img = btn.querySelector("img");
+      return {
+        src: btn.dataset.src,
+        thumb: img ? img.src : btn.dataset.src,
+        alt: btn.dataset.alt || "",
+        label: btn.dataset.label || ""
+      };
+    });
+
+    var currentIdx = 0;
+
+    var lb = document.getElementById("galleryLightbox");
+    var lbImg = document.getElementById("lbImg");
+    var lbCaption = document.getElementById("lbCaption");
+    var lbCount = document.getElementById("lbCount");
+    var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var lbStrip = document.getElementById("lbStrip");
+    var lbStripBtns = [];
+
+    if (lbStrip && photos.length) {
+      photos.forEach(function (ph, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Photo " + (i + 1) + ": " + ph.label);
+        var im = document.createElement("img");
+        im.src = ph.thumb;
+        im.alt = ph.alt;
+        im.referrerPolicy = "no-referrer";
+        b.appendChild(im);
+        b.addEventListener("click", function () { setPhoto(i); });
+        lbStrip.appendChild(b);
+        lbStripBtns.push(b);
+      });
+    }
+
+    function setPhoto(index) {
+      if (!photos.length) return;
+      currentIdx = (index + photos.length) % photos.length;
+      var ph = photos[currentIdx];
+      var nextPh = photos[(currentIdx + 1) % photos.length];
+
+      if (mainImg) {
+        mainImg.src = ph.src;
+        mainImg.alt = ph.alt;
+      }
+      if (secondImg && nextPh) {
+        secondImg.src = nextPh.thumb;
+        secondImg.alt = nextPh.alt;
+      }
+      if (secondBtn && nextPh) {
+        secondBtn.setAttribute("aria-label", "View next photo: " + nextPh.label);
+      }
+      if (captionEl) captionEl.textContent = ph.label;
+      if (countEl) countEl.textContent = (currentIdx + 1) + " / " + photos.length;
+
+      thumbBtns.forEach(function (btn, i) {
+        var active = i === currentIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      if (lbImg) {
+        lbImg.src = ph.src;
+        lbImg.alt = ph.alt;
+      }
+      if (lbCaption) lbCaption.textContent = ph.label;
+      if (lbCount) lbCount.textContent = (currentIdx + 1) + " / " + photos.length;
+      lbStripBtns.forEach(function (btn, i) {
+        var active = i === currentIdx;
+        btn.classList.toggle("is-active", active);
+        if (active && lb && !lb.hidden) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+    }
+
+    function openLightbox(index) {
+      if (!lb) return;
+      if (typeof index === "number") setPhoto(index);
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (lbClose) lbClose.focus();
+    }
+
+    function closeLightbox() {
+      if (!lb || lb.hidden) return;
+      lb.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    thumbBtns.forEach(function (btn, i) {
+      btn.addEventListener("click", function () { setPhoto(i); });
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function (e) { e.stopPropagation(); setPhoto(currentIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function (e) { e.stopPropagation(); setPhoto(currentIdx + 1); });
+    if (secondBtn) secondBtn.addEventListener("click", function () { setPhoto(currentIdx + 1); });
+    if (mainImg) mainImg.addEventListener("click", function () { openLightbox(currentIdx); });
+    if (expandBtn) expandBtn.addEventListener("click", function (e) { e.stopPropagation(); openLightbox(currentIdx); });
+    if (openAllBtn) openAllBtn.addEventListener("click", function () { openLightbox(currentIdx); });
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { setPhoto(currentIdx - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { setPhoto(currentIdx + 1); });
+    if (lb) {
+      lb.addEventListener("click", function (e) {
+        if (e.target === lb || e.target.classList.contains("lightbox-body") || e.target.classList.contains("lightbox-stage")) {
+          closeLightbox();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!lb || lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") setPhoto(currentIdx - 1);
+      else if (e.key === "ArrowRight") setPhoto(currentIdx + 1);
+    });
+
+    /* Touch swipe on main stage and lightbox */
+    function bindSwipe(el) {
+      if (!el) return;
+      var startX = 0;
+      el.addEventListener("touchstart", function (e) {
+        if (e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+      el.addEventListener("touchend", function (e) {
+        if (!e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 42) setPhoto(currentIdx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+    bindSwipe(mainImg);
+    bindSwipe(lbImg);
+
+    setPhoto(0);
+  }
+
   /* ---------- Apartment booking (detail pages) ---------- */
   var bookingForm = document.getElementById("bookingForm");
   if (bookingForm) {
@@ -198,7 +351,6 @@
     var bkIn = document.getElementById("bkIn");
     var bkOut = document.getElementById("bkOut");
     var bkGuests = document.getElementById("bkGuests");
-    var extraBoxes = bookingForm.querySelectorAll(".bk-extra");
 
     var today2 = new Date();
     bkIn.min = isoDate(today2);
@@ -223,16 +375,8 @@
       var base = nights * price;
       var rate = nights >= 28 ? 0.25 : nights >= 7 ? 0.10 : 0;
       var discount = Math.round(base * rate);
-      var extras = 0;
-      var extraNames = [];
-      extraBoxes.forEach(function (b) {
-        if (b.checked) {
-          extras += parseFloat(b.dataset.fee || "0");
-          extraNames.push(b.value);
-        }
-      });
-      var total = nights > 0 ? base - discount + cleanFee + extras : 0;
-      return { nights: nights, base: base, discount: discount, rate: rate, extras: extras, extraNames: extraNames, total: total };
+      var total = nights > 0 ? base - discount + cleanFee : 0;
+      return { nights: nights, base: base, discount: discount, rate: rate, total: total };
     }
 
     function renderCalc() {
@@ -248,15 +392,11 @@
       if (c.discount > 0) {
         document.getElementById("bkDiscount").textContent = "−" + naira(c.discount) + " (" + Math.round(c.rate * 100) + "% off)";
       }
-      var er = document.getElementById("bkExtrasRow");
-      er.hidden = c.extras === 0;
-      if (c.extras > 0) document.getElementById("bkExtras").textContent = naira(c.extras);
       document.getElementById("bkTotal").textContent = c.nights ? naira(c.total) : "-";
     }
 
     bkIn.addEventListener("change", renderCalc);
     bkOut.addEventListener("change", renderCalc);
-    extraBoxes.forEach(function (b) { b.addEventListener("change", renderCalc); });
     renderCalc();
 
     function markInvalid(el, bad) {
@@ -303,7 +443,6 @@
       ];
       if (c.discount > 0) rows.push(["Long-stay discount", "−" + naira(c.discount)]);
       rows.push(["Cleaning fee", naira(cleanFee)]);
-      if (c.extraNames.length) rows.push(["Extras", c.extraNames.join(", ")]);
       rows.push(["Total", naira(c.total)]);
 
       var recap = document.getElementById("bkRecap");
@@ -321,7 +460,6 @@
         "Reference: " + ref + "\n" +
         "Check-in: " + fmtDate(bkIn.value) + "\nCheck-out: " + fmtDate(bkOut.value) + " (" + c.nights + (c.nights === 1 ? " night" : " nights") + ")\n" +
         "Guests: " + guests + "\n" +
-        (c.extraNames.length ? "Extras: " + c.extraNames.join(", ") + "\n" : "") +
         "Total: " + naira(c.total) + " (incl. " + naira(cleanFee) + " cleaning" + (c.discount ? ", after " + naira(c.discount) + " long-stay discount" : "") + ")\n" +
         "Name: " + name + "\nPhone: " + phone;
       document.getElementById("bkWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);

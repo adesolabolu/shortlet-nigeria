@@ -7,7 +7,7 @@
 <meta name="description" content="A serene 3-bedroom duplex tucked into Ikoyi's leafiest corner: private garden, evening light through the trees, and space for the whole family to spread out in peace. From ₦260,000 per night. 24/7 power, fast WiFi, self check-in. Book your stay in Nigeria.">
 <link rel="preload" href="fonts/outfit-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
 </head>
 <body>
@@ -53,11 +53,43 @@
   <section class="detail-section" aria-labelledby="aptName">
     <div class="wrap detail-grid">
       <div>
-        <figure class="detail-gallery">
-          <img class="detail-main-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Modern duplex home at dusk surrounded by mature trees" width="1400" height="1190" fetchpriority="high">
-          <span class="detail-badge">Staff pick</span>
-          <img class="detail-second-img" src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=80" alt="Second view of Ikoyi Garden Duplex" width="800" height="600" loading="lazy">
-        </figure>
+        <div class="detail-gallery-wrap" id="stayGallery">
+          <figure class="detail-gallery">
+            <div class="detail-stage">
+              <img class="detail-main-img" id="galleryMainImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Modern duplex home at dusk surrounded by mature trees" width="1400" height="1190" fetchpriority="high" referrerpolicy="no-referrer">
+              <span class="detail-badge">Staff pick</span>
+              <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous photo">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Next photo">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="gallery-expand" id="galleryExpand" aria-label="Open full-screen photo gallery">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                <span id="galleryCount">1 / 8</span>
+              </button>
+            </div>
+            <button type="button" class="detail-second-btn" id="gallerySecondBtn" aria-label="Preview next photo">
+              <img class="detail-second-img" id="gallerySecondImg" src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=80" alt="Minimalist master suite with solid timber platform bed" width="800" height="600" loading="lazy" referrerpolicy="no-referrer">
+            </button>
+          </figure>
+          <div class="gallery-bar">
+            <p class="gallery-caption" id="galleryCaption">Duplex exterior</p>
+            <button type="button" class="gallery-all-btn" id="galleryOpenAll">
+              <i data-lucide="images" aria-hidden="true"></i> All 8 photos
+            </button>
+          </div>
+          <div class="gallery-thumbs" id="galleryThumbs" role="list" aria-label="Select apartment photo">
+            <button type="button" class="gallery-thumb is-active" role="listitem" data-index="0" data-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" data-alt="Modern duplex home at dusk surrounded by mature trees" data-label="Duplex exterior" aria-pressed="true" aria-label="Photo 1: Duplex exterior"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=420&q=80" alt="Modern duplex home at dusk surrounded by mature trees" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Duplex exterior</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="1" data-src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=80" data-alt="Minimalist master suite with solid timber platform bed" data-label="Master suite" aria-pressed="false" aria-label="Photo 2: Master suite"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=420&q=80" alt="Minimalist master suite with solid timber platform bed" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Master suite</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="2" data-src="src/assets/images/gallery_garden_patio_1798073353676.jpg" data-alt="Lush twilight garden patio with outdoor dining table" data-label="Private garden patio" aria-pressed="false" aria-label="Photo 3: Private garden patio"><img src="src/assets/images/gallery_garden_patio_1798073353676.jpg" alt="Lush twilight garden patio with outdoor dining table" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Private garden patio</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="3" data-src="src/assets/images/gallery_kitchen_dining_1798073347883.jpg" data-alt="Warm oak kitchen and honed marble island" data-label="Family kitchen & island" aria-pressed="false" aria-label="Photo 4: Family kitchen & island"><img src="src/assets/images/gallery_kitchen_dining_1798073347883.jpg" alt="Warm oak kitchen and honed marble island" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Family kitchen & island</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="4" data-src="src/assets/images/gallery_second_bedroom_1798073359933.jpg" data-alt="Calm guest bedroom with rattan headboard and sconces" data-label="Second bedroom" aria-pressed="false" aria-label="Photo 5: Second bedroom"><img src="src/assets/images/gallery_second_bedroom_1798073359933.jpg" alt="Calm guest bedroom with rattan headboard and sconces" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Second bedroom</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="5" data-src="src/assets/images/gallery_spa_bathroom_1798073349947.jpg" data-alt="Travertine walk-in rain shower and floating vanity" data-label="En-suite bathroom" aria-pressed="false" aria-label="Photo 6: En-suite bathroom"><img src="src/assets/images/gallery_spa_bathroom_1798073349947.jpg" alt="Travertine walk-in rain shower and floating vanity" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>En-suite bathroom</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="6" data-src="src/assets/images/gallery_work_desk_1798073349557.jpg" data-alt="Quiet sunlit study desk overlooking the trees" data-label="Study corner" aria-pressed="false" aria-label="Photo 7: Study corner"><img src="src/assets/images/gallery_work_desk_1798073349557.jpg" alt="Quiet sunlit study desk overlooking the trees" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Study corner</span></button>
+            <button type="button" class="gallery-thumb" role="listitem" data-index="7" data-src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80" data-alt="Sun-filled open-plan family living and dining room" data-label="Main living lounge" aria-pressed="false" aria-label="Photo 8: Main living lounge"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=420&q=80" alt="Sun-filled open-plan family living and dining room" width="320" height="240" loading="lazy" referrerpolicy="no-referrer"><span>Main living lounge</span></button>
+          </div>
+        </div>
         <div class="detail-info">
           <p class="detail-loc"><i data-lucide="map-pin" aria-hidden="true"></i> Ikoyi, Lagos</p>
           <h1 id="aptName">Ikoyi Garden Duplex</h1>
@@ -79,7 +111,7 @@
             <h2>Amenities &amp; comforts</h2>
             <ul class="amenity-grid">
               <li><i data-lucide="check" aria-hidden="true"></i><span>24/7 electricity + full inverter</span></li>
-              <li><i data-lucide="check" aria-hidden="true"></i><span>Starlink Wi-Fi (300 Mbps)</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Starlink Wi-Fi included</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Private garden terrace</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Fully equipped kitchen + breakfast bar</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Washing machine & dryer</span></li>
@@ -108,8 +140,7 @@
           <div class="detail-block">
             <h2>Good to know</h2>
             <ul class="rules">
-              <li><i data-lucide="clock" aria-hidden="true"></i><span>Check-in from 2pm · Check-out by 11am (early check-in available as an extra)</span></li>
-              <li><i data-lucide="id-card" aria-hidden="true"></i><span>Government ID required for the lead guest at check-in</span></li>
+              <li><i data-lucide="clock" aria-hidden="true"></i><span>Check-in from 2pm · Check-out by 11am</span></li>
               <li><i data-lucide="users" aria-hidden="true"></i><span>Guest count must not exceed 6 (no unregistered overnight visitors)</span></li>
               <li><i data-lucide="volume-x" aria-hidden="true"></i><span>Quiet hours 10pm–7am · parties and gatherings by arrangement only</span></li>
               <li><i data-lucide="cigarette-off" aria-hidden="true"></i><span>No smoking indoors · refundable caution deposit of ₦250,000 held during your stay</span></li>
@@ -153,21 +184,11 @@
 
               </select>
             </div>
-            <div class="field">
-              <label>Extras <span class="optional">(optional)</span></label>
-              <div class="extra-list">
-                <label class="extra"><input type="checkbox" class="bk-extra" value="Airport pickup (Lagos/Abuja)" data-fee="20000"><span>Airport pickup with driver<small>+₦20,000</small></span></label>
-                <label class="extra"><input type="checkbox" class="bk-extra" value="Private chef dinner" data-fee="75000"><span>Private chef dinner, one night<small>from ₦75,000</small></span></label>
-                <label class="extra"><input type="checkbox" class="bk-extra" value="Extra mid-stay deep clean" data-fee="15000"><span>Extra mid-stay deep clean<small>+₦15,000</small></span></label>
-                <label class="extra"><input type="checkbox" class="bk-extra" value="Early check-in" data-fee="10000"><span>Early check-in from 10am<small>+₦10,000</small></span></label>
-              </div>
-            </div>
             <div class="total-box" aria-live="polite">
               <div><span>Stay length</span><span id="bkNights">-</span></div>
               <div><span id="bkBaseLabel">Nightly rate</span><span id="bkBase">-</span></div>
               <div id="bkDiscountRow" hidden><span>Long-stay discount</span><span id="bkDiscount" class="save-note">-</span></div>
               <div><span>Cleaning fee (one-time)</span><span id="bkClean">₦40,000</span></div>
-              <div id="bkExtrasRow" hidden><span>Extras</span><span id="bkExtras">-</span></div>
               <div class="grand"><span>Total</span><strong id="bkTotal">-</strong></div>
               <div><span>Refundable caution deposit (held)</span><span>₦250,000</span></div>
             </div>
@@ -295,8 +316,28 @@
 <a class="wa-float" href="https://wa.me/2348012345678?text=Hello%20HavenKey%21%20I%27m%20interested%20in%20Ikoyi%20Garden%20Duplex%20in%20Ikoyi%2C%20Lagos%20%28%E2%82%A6260%2C000/night%29.%20Is%20it%20available%3F" target="_blank" rel="noopener" aria-label="Chat with HavenKey on WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 </a>
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Ikoyi Garden Duplex photo gallery" hidden>
+  <div class="lightbox-top">
+    <p class="lightbox-title"><span id="lbCaption">Duplex exterior</span><span class="lightbox-sep" aria-hidden="true">·</span><span id="lbCount">1 / 8</span></p>
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="Close photo gallery">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="lightbox-body">
+    <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous photo">
+      <i data-lucide="chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="lightbox-stage">
+      <img id="lbImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Modern duplex home at dusk surrounded by mature trees" referrerpolicy="no-referrer">
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next photo">
+      <i data-lucide="chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="lightbox-strip" id="lbStrip" aria-label="Gallery thumbnails"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
